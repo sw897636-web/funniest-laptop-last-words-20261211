@@ -10,9 +10,9 @@ Entry for the [make.fun](https://make.fun) bounty
 
 ## The line
 
-> You had 4,000 tabs open. I had one dream.
+> At 1%, you kept 4,000 tabs open. I had one dream: sleep.
 
-41 characters. One line, in English — the funniest last words of a laptop
+56 characters. One line, in English — the funniest last words of a laptop
 dying at 1% battery, screen flickering, fan screaming.
 
 ## How it works

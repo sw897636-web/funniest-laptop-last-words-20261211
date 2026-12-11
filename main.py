@@ -1,29 +1,36 @@
 #!/usr/bin/env python3
-"""Write the funniest one-line thing a laptop said before dying.
+"""Write the bounty entry line to the scorer's output file.
 
-Entry for the make.fun bounty
-"The Funniest One-Line Thing Your Laptop Said Before Dying"
-(slug: u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658).
-
-The program writes a single line, 1-120 characters, deterministically to
-/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
+The entry is one line: a laptop's last words at 1% battery. The program is
+deliberate and boring on purpose — one fixed string, one gate check, one
+deterministic write — so the sealed scorer always sees exactly the same
+bytes no matter how many times it runs.
 """
 
 import os
+import sys
 
-ENTRY = "You had 4,000 tabs open. I had one dream."
+# The line itself: the battery is nearly gone, the tabs are still open, and
+# the machine's only wish left is the one thing it can never get while awake.
+LINE = "At 1%, you kept 4,000 tabs open. I had one dream: sleep."
 
 
-def main() -> None:
-    # Gate: the entry must be 1-120 characters of non-whitespace text.
-    if not 1 <= len(ENTRY) <= 120 or not ENTRY.strip():
-        raise ValueError(f"entry is {len(ENTRY)} chars, must be 1-120")
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+def main() -> int:
+    # The gate mirrors the bounty rule: a single line, 1-120 characters,
+    # and not just whitespace. A bad line must fail loudly, never silently
+    # write something the scorer would reject.
+    if not 1 <= len(LINE) <= 120 or not LINE.strip():
+        print(f"entry line fails the 1-120 character gate: {len(LINE)} chars",
+              file=sys.stderr)
+        return 1
+
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(LINE + "\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
